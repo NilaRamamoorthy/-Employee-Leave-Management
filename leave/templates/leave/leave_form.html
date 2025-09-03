@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ form.instance.pk|yesno:"Edit Leave Request,Request Leave" }}</h4>
+            </div>
+            <div class="card-body">
+               <form method="post" novalidate>
+  {% csrf_token %}
+  
+  <!-- Non-field errors -->
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger">
+      {{ form.non_field_errors }}
+    </div>
+  {% endif %}
+  
+  <!-- Field errors and fields -->
+  <div class="mb-3">
+    {{ form.start_date.label_tag }}
+    {{ form.start_date }}
+    {% for error in form.start_date.errors %}
+      <div class="text-danger">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.end_date.label_tag }}
+    {{ form.end_date }}
+    {% for error in form.end_date.errors %}
+      <div class="text-danger">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.reason.label_tag }}
+    {{ form.reason }}
+    {% for error in form.reason.errors %}
+      <div class="text-danger">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
